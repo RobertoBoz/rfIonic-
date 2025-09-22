@@ -1,0 +1,33 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Reconocimiento con doble parpadeo</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="container">
+    <!-- Video de la cámara -->
+    <video #videoEl playsinline autoplay muted></video>
+
+    <!-- Canvas para dibujar landmarks / captura -->
+    <canvas #overlayCanvas></canvas>
+
+    <div class="hud">
+      <div>EAR L: {{earLeft | number:'1.2-2'}} | EAR R: {{earRight | number:'1.2-2'}}</div>
+      <div>Parpadeos: {{blinkCount}}</div>
+      <div *ngIf="justCaptured" class="captured">📸 ¡Foto tomada!</div>
+    </div>
+
+    <ion-button expand="block" (click)="start()">Iniciar cámara</ion-button>
+    <ion-button expand="block" color="medium" (click)="stop()">Detener</ion-button>
+
+    <ion-card *ngIf="photoDataUrl" class="photo-card">
+      <ion-card-header>
+        <ion-card-title>Resultado</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <img [src]="photoDataUrl" alt="captured" />
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

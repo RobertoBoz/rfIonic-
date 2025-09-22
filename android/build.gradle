@@ -1,0 +1,74 @@
+// Top-level build file where you can add configuration options common to all sub-projects/modules.
+
+buildscript {
+
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:8.7.2'
+        classpath 'com.google.gms:google-services:4.4.2'
+
+        // NOTE: Do not place your application dependencies here; they belong
+        // in the individual module build.gradle files
+    }
+}
+
+apply from: "variables.gradle"
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+// ===== Toolchain/compat global para TODOS los subproyectos =====
+subprojects { sub ->
+
+  // Para módulos Java puros
+  pluginManager.withPlugin("java") {
+    java {
+      toolchain {
+        languageVersion = JavaLanguageVersion.of(21) // JDK runtime (Gradle/AGP)
+      }
+    }
+    tasks.withType(JavaCompile).configureEach {
+      // Compila el código como Java 17 (evita "invalid source release: 21")
+      sourceCompatibility = JavaVersion.VERSION_17
+      targetCompatibility = JavaVersion.VERSION_17
+      options.release.set(17)
+    }
+  }
+
+  // Para módulos Android (app / library)
+  pluginManager.withPlugin("com.android.application") {
+    sub.extensions.findByName("android")?.with {
+      compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+      }
+    }
+  }
+  pluginManager.withPlugin("com.android.library") {
+    sub.extensions.findByName("android")?.with {
+      compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+      }
+    }
+  }
+
+  // Para módulos con Kotlin Android (si los hay)
+  pluginManager.withPlugin("org.jetbrains.kotlin.android") {
+    // JDK de ejecución 21; si ves warnings de bytecode,
+    // agrega en ese módulo: kotlinOptions { jvmTarget = '17' }
+    kotlin { jvmToolchain(21) }
+  }
+}
+
+
+task clean(type: Delete) {
+    delete rootProject.buildDir
+}

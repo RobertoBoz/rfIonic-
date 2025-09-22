@@ -1,0 +1,7 @@
+{
+  "name": "blink-cam",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
